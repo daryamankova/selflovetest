@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тест на самоценность</title>
+  <style>
+    :root {
+      --mint: #cde7d8;
+      --rose: #f9dde2;
+      --cream: #fff6e8;
+      --sage: #a0c4b0;
+      --teal: #7da0a3;
+      --text: #253f40;
+      --soft-text: #557173;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: var(--mint);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 18px 64px;
+    }
+
+    .hero {
+      background: var(--cream);
+      border-radius: 28px;
+      padding: 36px 24px;
+      box-shadow: 0 12px 35px rgba(75, 116, 111, 0.14);
+      margin-bottom: 28px;
+      border: 1px solid rgba(125, 160, 163, 0.26);
+      text-align: center;
+    }
+
+    .lotus-icon {
+      display: block;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 20px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: 34px;
+      line-height: 1.15;
+      color: var(--teal);
+    }
+
+    h2 {
+      margin-top: 34px;
+      color: var(--teal);
+      font-size: 25px;
+    }
+
+    p {
+      font-size: 17px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--soft-text);
+      margin-bottom: 0;
+    }
+
+    .test {
+      background: var(--cream);
+      border-radius: 28px;
+      padding: 26px 20px;
+      box-shadow: 0 12px 35px rgba(75, 116, 111, 0.14);
+      border: 1px solid rgba(125, 160, 163, 0.26);
+    }
+
+    .question {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(160, 196, 176, 0.72);
+      cursor: pointer;
+    }
+
+    .question:last-child {
+      border-bottom: none;
+    }
+
+    input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .question span {
+      font-size: 17px;
+    }
+
+    .button {
+      display: block;
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      background: var(--teal);
+      color: #fff;
+      padding: 18px 22px;
+      margin-top: 28px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .button:hover {
+      background: #668b8e;
+      transform: translateY(-1px);
+    }
+
+    .secondary-button {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 18px;
+      background: var(--teal);
+      color: #fff;
+      padding: 16px 22px;
+      margin-top: 18px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .result {
+      display: none;
+      background: var(--cream);
+      border-radius: 28px;
+      padding: 30px 22px;
+      margin-top: 28px;
+      box-shadow: 0 12px 35px rgba(75, 116, 111, 0.14);
+      border: 2px solid var(--sage);
+    }
+
+    .result-count {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .result-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 14px;
+    }
+
+    .result-text {
+      font-size: 17px;
+      white-space: pre-line;
+    }
+
+    .note {
+      margin-top: 24px;
+      padding: 18px;
+      background: var(--rose);
+      border-radius: 20px;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 34px;
+      font-size: 14px;
+      color: var(--soft-text);
+    }
+
+    @media (max-width: 560px) {
+      h1 {
+        font-size: 28px;
+      }
+
+      .hero,
+      .test,
+      .result {
+        border-radius: 22px;
+      }
+
+      .page {
+        padding-top: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <svg class="lotus-icon" viewBox="0 0 120 120" role="img" aria-label="Розовый лотос">
+        <path d="M60 18C49 32 45 45 49 58C53 69 60 77 60 77C60 77 67 69 71 58C75 45 71 32 60 18Z" fill="#f9dde2" stroke="#7da0a3" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M34 34C33 51 39 65 52 75C45 78 31 74 22 62C15 51 17 39 34 34Z" fill="#f9dde2" stroke="#7da0a3" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M86 34C87 51 81 65 68 75C75 78 89 74 98 62C105 51 103 39 86 34Z" fill="#f9dde2" stroke="#7da0a3" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M43 55C39 70 45 83 60 94C75 83 81 70 77 55C68 61 62 71 60 81C58 71 52 61 43 55Z" fill="#fff6e8" stroke="#7da0a3" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M19 75C31 72 45 76 60 94C75 76 89 72 101 75C92 92 77 101 60 101C43 101 28 92 19 75Z" fill="#a0c4b0" stroke="#7da0a3" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M46 91C53 96 67 96 74 91" fill="none" stroke="#7da0a3" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <h1>Тест на самоценность</h1>
+      <p class="subtitle">
+        Насколько ты выбираешь себя, а насколько живёшь через страх, тревогу и попытку заслужить любовь?
+      </p>
+      <p>
+        Отметь пункты, которые тебе откликаются. В конце ты получишь результат и поймёшь,
+        насколько сейчас твоя самоценность зависит от внешнего мира, отношений и чужого одобрения.
+      </p>
+      <div class="note">
+        Это не диагноз и не ярлык. Это способ честно посмотреть на своё внутреннее состояние.
+      </div>
+    </section>
+
+    <section class="test" id="test">
+      <h2>Выбери то, что про тебя</h2>
+
+      <label class="question"><input type="checkbox"><span>Ты постоянно сомневаешься в себе, даже когда объективно хороша.</span></label>
+      <label class="question"><input type="checkbox"><span>Тебе тяжело выбирать себя без чувства вины.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты зависишь от чужого одобрения сильнее, чем хочешь признать.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты слишком много терпишь в отношениях.</span></label>
+      <label class="question"><input type="checkbox"><span>Боишься быть «неудобной», поэтому молчишь о своих желаниях.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты привыкаешь заслуживать любовь, внимание и заботу.</span></label>
+      <label class="question"><input type="checkbox"><span>После общения с некоторыми людьми чувствуешь себя маленькой и «не такой».</span></label>
+      <label class="question"><input type="checkbox"><span>Ты гиперсамостоятельная и почти не умеешь просить о помощи.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты устаёшь быть сильной, но не умеешь иначе.</span></label>
+      <label class="question"><input type="checkbox"><span>Внутри тебя живёт ощущение: «со мной что-то не так».</span></label>
+      <label class="question"><input type="checkbox"><span>Ты сравниваешь себя с другими женщинами и почти всегда проигрываешь в своей голове.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты постоянно пытаешься стать «достаточно хорошей».</span></label>
+      <label class="question"><input type="checkbox"><span>Ты можешь много делать для других, но игнорировать себя.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты входишь в отношения с надеждой, что тебя наконец долюбят.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты боишься, что если покажешь настоящую себя, тебя отвергнут.</span></label>
+      <label class="question"><input type="checkbox"><span>Тебе сложно принимать комплименты, деньги, любовь и заботу.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты часто обесцениваешь свои достижения.</span></label>
+      <label class="question"><input type="checkbox"><span>Даже после успехов внутри не появляется ощущение ценности.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты привыкла выживать, а не жить.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты много анализируешь, но твоя жизнь от этого не меняется.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты ловишь себя на мысли, что живёшь не так, как на самом деле хочешь.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты эмоционально зависима от отношений, сообщений, внимания.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты выбираешь людей, которым нужно что-то доказывать.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты боишься одиночества сильнее, чем несчастливых отношений.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты не чувствуешь внутренней опоры.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты часто живёшь в тревоге и внутреннем напряжении.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты не умеешь отдыхать без чувства, что «надо быть полезной».</span></label>
+      <label class="question"><input type="checkbox"><span>Ты запрещаешь себе хотеть большего.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты боишься проявляться и быть заметной.</span></label>
+      <label class="question"><input type="checkbox"><span>Ты чувствуешь, что внутри гораздо больше тебя, чем ты позволяешь себе жить.</span></label>
+
+      <button class="button" onclick="showResult()">Получить результат</button>
+    </section>
+
+    <section class="result" id="result">
+      <div class="result-count" id="resultCount"></div>
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-text" id="resultText"></div>
+      <a class="secondary-button" id="courseButton" href="https://t.me/Selflovechatbot" target="_blank">
+        Перейти к курсу
+      </a>
+    </section>
+
+    <div class="footer">
+      © Психолог и сексолог Дарья Манькова
+    </div>
+  </main>
+
+  <script>
+    function showResult() {
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+      let count = 0;
+
+      checkboxes.forEach((checkbox) => {
+        if (checkbox.checked) {
+          count++;
+        }
+      });
+
+      const result = document.getElementById('result');
+      const resultCount = document.getElementById('resultCount');
+      const resultTitle = document.getElementById('resultTitle');
+      const resultText = document.getElementById('resultText');
+      const courseButton = document.getElementById('courseButton');
+
+      let title = '';
+      let text = '';
+
+      if (count <= 5) {
+        title = 'У тебя уже есть контакт с собой';
+        text = 'У тебя есть внутренняя устойчивость и способность выбирать себя.';
+        courseButton.style.display = 'none';
+      } else if (count <= 12) {
+        title = 'Твоя самоценность зависит от внешнего мира';
+        text = `Твоя ценность часто опирается на отношения, одобрение, внимание и реакцию других людей.
+
+Внешне ты можешь быть сильной, собранной, умной и самостоятельной. Но внутри могут жить сомнения, тревога и ощущение, что нужно всё время соответствовать.
+
+Здесь важно начать возвращать опору внутрь себя: учиться выбирать себя без вины, слышать свои желания и переставать доказывать свою ценность через удобство для других.`;
+        courseButton.style.display = 'inline-block';
+      } else if (count <= 20) {
+        title = 'Ты долго жила в режиме эмоционального выживания';
+        text = `Скорее всего, ты привыкла заслуживать любовь, подавлять свои желания, быть удобной, тянуть всё на себе и игнорировать собственные чувства.
+
+Из-за этого может появляться хроническая усталость, внутреннее напряжение и ощущение, что ты вроде бы много делаешь, но всё равно не чувствуешь себя достаточно ценной.
+
+Это не значит, что с тобой что-то не так. Это значит, что психика слишком долго работала в режиме защиты. И сейчас ей нужна не критика, а бережная перестройка внутренней опоры.`;
+        courseButton.style.display = 'inline-block';
+      } else {
+        title = 'Сейчас твоя психика находится в сильном напряжении';
+        text = `Ты могла настолько привыкнуть жить через страх, тревогу, гиперконтроль или необходимость заслуживать любовь, что почти потеряла контакт со своими настоящими желаниями и собой.
+
+Чаще всего так выглядит состояние женщины, которая слишком долго пыталась выжить вместо того, чтобы жить.
+
+Но это не делает тебя слабой или «сломленной». Это показывает, что тебе важно начать возвращаться к себе: к своим чувствам, желаниям, границам, телу и праву занимать место в этом мире.`;
+        courseButton.style.display = 'inline-block';
+      }
+
+      resultCount.textContent = `Ты отметила: ${count} из 30 пунктов`;
+      resultTitle.textContent = title;
+      resultText.textContent = text;
+
+      result.style.display = 'block';
+      result.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
